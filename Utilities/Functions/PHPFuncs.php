@@ -155,7 +155,7 @@ function isOneDimensionalArray( $array ){
 function br( $c = 1 ) {
 
   $r = '';
-  $e = MaxTools\isCli() ? PHP_EOL : PHP_EOL . '<br />' ;
+  $e = isCli() ? PHP_EOL : PHP_EOL . '<br />' ;
 
   for( $i = 1 ; $i <= ( int ) $c ; $i++ ) 
     $r .= ' ' . $e ;

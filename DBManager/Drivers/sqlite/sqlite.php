@@ -41,7 +41,7 @@ final class SqliteDriver extends SQLite3 implements SQLDriverInterface {
 			
 			return false;
 		
-		} else if ( ! $this->isConnected( ) ) {
+		} else if ( ! $this->isConnected() ) {
 			
 			return false;
 		
@@ -49,7 +49,7 @@ final class SqliteDriver extends SQLite3 implements SQLDriverInterface {
 			
 			$chDb = $this->database( $db );
 			
-			if ( $this->hasError( ) || ! $chDb ) {
+			if ( $this->hasError() || ! $chDb ) {
 				
 				$this->hasError = true;
 				
@@ -61,7 +61,7 @@ final class SqliteDriver extends SQLite3 implements SQLDriverInterface {
 				
 				$QueryDriverClassName = $this->SystemName . "QueryDriver";
 				
-				$this->QueryDriver = new $QueryDriverClassName( );
+				$this->QueryDriver = new $QueryDriverClassName();
 				
 				$this->hasError = false;
 				
@@ -73,7 +73,7 @@ final class SqliteDriver extends SQLite3 implements SQLDriverInterface {
 	
 	}
 
-	public final function isConnected( ) {
+	public final function isConnected() {
 
 		if ( file_exists( $this->file ) ) {
 			
@@ -110,7 +110,7 @@ final class SqliteDriver extends SQLite3 implements SQLDriverInterface {
 		
 		else if ( $Resualt == false ) $this->hasError = true;
 		
-		$this->error( $this->lastErrorCode( ) . ' -> ' . $this->lastErrorMsg( ) );
+		$this->error( $this->lastErrorCode() . ' -> ' . $this->lastErrorMsg() );
 			
 		return $Resualt;
 	
@@ -133,7 +133,7 @@ final class SqliteDriver extends SQLite3 implements SQLDriverInterface {
 		
 		else if ( $Resualt == false ) $this->hasError = true;
 		
-		$this->error( $this->lastErrorCode( ) . ' -> ' . $this->lastErrorMsg( ) );
+		$this->error( $this->lastErrorCode() . ' -> ' . $this->lastErrorMsg() );
 			
 		return $Resualt;
 	}
@@ -149,7 +149,7 @@ final class SqliteDriver extends SQLite3 implements SQLDriverInterface {
 		
 	}
 
-	public final function hasError( ) {
+	public final function hasError() {
 
 		return $this->hasError;
 	
@@ -181,7 +181,8 @@ final class SqliteDriver extends SQLite3 implements SQLDriverInterface {
 		
 		} else {
 			
-			if ( $this->database ) return $this->database;
+			if ( $this->database ) 
+				return $this->database;
 			
 			return false;
 		
@@ -189,9 +190,9 @@ final class SqliteDriver extends SQLite3 implements SQLDriverInterface {
 	
 	}
 
-	public final function close( ) {
+	public final function close() {
 
-		if ( $this->isConnected( ) ) parent::close( );
+		if ( $this->isConnected() ) parent::close();
 	
 	}
 
@@ -199,17 +200,15 @@ final class SqliteDriver extends SQLite3 implements SQLDriverInterface {
 		
 		$this->Result = ( $results ) ? $results : $this->Result ;
 
-		$cQuery = new MaxDatabaseManager\Query( );
+		$cQuery = new MaxDatabaseManager\Query();
 
 		$cQuery->Query( $this->Query );
 		
-		$cQuery->system( $this );
+		$cQuery->effected( $this->changes() );
 		
-		$cQuery->effected( $this->changes( ) );
+		$cQuery->Error( $this->lastErrorCode() , $this->lastErrorMsg() );
 		
-		$cQuery->Error( $this->lastErrorCode( ) , $this->lastErrorMsg( ) );
-		
-		$cQuery->fields( $this->Result->numColumns( ) );
+		$cQuery->fields( $this->Result->numColumns() );
 		
 		if ( isset( $this->Result->insert_id ) ) $cQuery->insert( $this->Result->insert_id );
 		
@@ -217,13 +216,13 @@ final class SqliteDriver extends SQLite3 implements SQLDriverInterface {
 		
 		if ( isset( $this->Result->param_count ) ) $cQuery->params( $this->Result->param_count );
 		
-		$results = array ();
+		$results = array();
 		
 		while( $cArray = $this->Result->fetchArray( SQLITE3_ASSOC ) ) $results[] = $cArray;
 			
 		if ( stristr( $this->Query , 'PRAGMA TABLE_INFO' ) ) {
 					
-			$newArray = array ();
+			$newArray = array();
 					
 			foreach( $results as $k => $v ) {
 			

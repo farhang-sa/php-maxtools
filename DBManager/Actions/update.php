@@ -271,10 +271,23 @@ class Update extends Action {
 		
 		foreach( $this->UpdateList as $colName => $insValue ) {
 			
-			if ( stristr( $insValue , $colName ) 
-				&&  ( stristr( $insValue , '+' ) || 
-					stristr( $insValue , '-' ) || stristr( $insValue , '*' ) || stristr( $insValue , '/' ) ) 
-				&& ( ! stristr( $insValue , '<' ) && ! stristr( $insValue , '>' ) ) ) {
+			if (
+			    (
+                    stristr( $insValue , $colName ) !== false
+                    &&  (
+                        stristr( $insValue , '+' ) !== false ||
+                        stristr( $insValue , '-' ) !== false ||
+                        stristr( $insValue , '*' ) !== false ||
+                        stristr( $insValue , '/' ) !== false
+                    )
+                    && (
+                        ! stristr( $insValue , '<' ) !== false &&
+                        ! stristr( $insValue , '>' ) !== false
+                    )
+                ) || (
+                    stristr( $insValue , '`' ) !== false
+                )
+            ) {
 				
 				$insValue = str_ireplace( "'" , "\\'", $insValue ) ;
 				$insValue = str_ireplace( '"' , '\\"', $insValue ) ;
@@ -292,7 +305,8 @@ class Update extends Action {
 		$TheColumns = ( string ) "{$TheColumns}";
 
 		$this->Limit .= ( strlen( $this->Offset ) ) ? ' ' . $this->Offset : '' ; 
-		$this->Query = $this->Connector()->QueryDriver->update( $tableValue , $TheColumns , $this->Where , $this->Limit );
+		$this->Query = $this->Connector()->QueryDriver->update( 
+			$tableValue , $TheColumns , $this->Where , $this->Limit );
 
 	}
 

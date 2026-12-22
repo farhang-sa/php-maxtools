@@ -5,7 +5,7 @@ function findBestMatchKey( $needle , $stack ){
 	if( ! is_array( $stack ) || empty( $stack ) || empty( $needle ) )
 		return false ;
 
-	$nNeedle = strtolower( trim( MaxTools\RealPersian($needle) ) );
+	$nNeedle = strtolower( trim( RealPersian($needle) ) );
 
 	$match = 0 ;
 	$distance = 10000000000 ;
@@ -13,7 +13,7 @@ function findBestMatchKey( $needle , $stack ){
 
 	foreach ($stack as $key => $value) {
 
-		$nValue = strtolower( trim( MaxTools\RealPersian($value) ) );
+		$nValue = strtolower( trim( RealPersian($value) ) );
 
 		$mch = 0 ;
 		$sim = similar_text( $nNeedle , $nValue , $mch );
@@ -45,9 +45,9 @@ function findBestMatchValue( $needle , $stack ){
 	if( ! is_array( $stack ) || empty( $stack ) || empty( $needle) )
 		return false ;
 
-	$searchValues = MaxTools\isIndexedArray( $stack ) ;
+	$searchValues = isIndexedArray( $stack ) ;
 
-	$nNeedle = strtolower( trim( MaxTools\RealPersian($needle) ) );
+	$nNeedle = strtolower( trim( RealPersian($needle) ) );
 
 	$match = 0 ;
 	$distance = 10000000000 ;
@@ -55,7 +55,7 @@ function findBestMatchValue( $needle , $stack ){
 	foreach ($stack as $key => $value) {
 
 		$nValue = $searchValues ? $value : $key ;
-		$nValue = strtolower( trim( MaxTools\RealPersian($nValue) ) );
+		$nValue = strtolower( trim( RealPersian($nValue) ) );
 
 		$mch = 0 ;
 		$sim = similar_text( $nNeedle , $nValue , $mch );
